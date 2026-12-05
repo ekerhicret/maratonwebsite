@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maraton İnşaat ve Servis İşletmeciliği | Eskişehir</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F2942',      // Ana Kurumsal Lacivert
+              blue: '#1D4ED8',      // Vurgu Mavisi (Servis İşletmeciliği)
+              amber: '#B45309',     // Vurgu Kehribar/Altın (İnşaat)
+              light: '#F8FAFC',     // Ferah Arka Plan
+              soft: '#F1F5F9'       // Kart / Bölüm Arka Planı
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-navy selection:text-white">
+
+  <!-- ÜST BİLGİ ÇUBUĞU -->
+  <div class="bg-brand-soft border-b border-slate-200/80 text-xs text-slate-600 hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-brand-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          <span data-config="city">Eskişehir Merkez & Organize Sanayi Bölgesi</span>
+        </span>
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-brand-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          <span data-config="email">info@maratoninsaatservis.com.tr</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-4 font-medium text-slate-700">
+        <span>İnşaat & Taahhüt</span>
+        <span class="text-slate-300">|</span>
+        <span>Kurumsal Servis & Filo İşletmeciliği</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANA MENÜ (NAVBAR) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-brand-navy text-white flex items-center justify-center font-extrabold text-lg tracking-tight shadow-sm group-hover:bg-brand-blue transition">
+          M
+        </div>
+        <div>
+          <span class="block font-extrabold text-brand-navy text-lg leading-none tracking-tight" data-config="brandName">MARATON</span>
+          <span class="block text-[11px] font-semibold text-slate-500 tracking-wider uppercase mt-1">İnşaat & Servis İşletmeciliği</span>
+        </div>
+      </a>
+
+      <!-- Masaüstü Linkler -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#hakkimizda" class="hover:text-brand-navy transition">Kurumsal</a>
+        <a href="#insaat" class="hover:text-brand-navy transition">İnşaat & Yapı</a>
+        <a href="#servis" class="hover:text-brand-navy transition">Servis İşletmeciliği</a>
+        <a href="#iletisim" class="hover:text-brand-navy transition">İletişim</a>
+      </nav>
+
+      <!-- Sağ Butonlar -->
+      <div class="flex items-center gap-3">
+        <a href="#iletisim" class="hidden sm:inline-flex items-center gap-2 bg-brand-navy hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition shadow-sm">
+          Teklif & Bilgi Al
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menüyü Aç">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil Menü -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3 text-sm font-semibold text-slate-700">
+      <a href="#hakkimizda" class="block py-1.5 hover:text-brand-navy">Kurumsal</a>
+      <a href="#insaat" class="block py-1.5 hover:text-brand-navy">İnşaat & Yapı</a>
+      <a href="#servis" class="block py-1.5 hover:text-brand-navy">Servis İşletmeciliği</a>
+      <a href="#iletisim" class="block py-1.5 text-brand-blue">Teklif & İletişim</a>
+    </div>
+  </header>
+
+  <!-- GİRİŞ ALANI (HERO - AÇIK & FERAH) -->
+  <section class="relative bg-gradient-to-b from-brand-light via-white to-white pt-12 pb-20 lg:pt-16 lg:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Üst Başlık ve Sektör Geçiş Filtresi -->
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-semibold text-slate-700 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Eskişehir Merkezli İki Güçlü İş Kolu, Tek Kurumsal Yapı
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy tracking-tight leading-[1.15]">
+          Modern Yapı Projeleri ve Kurumsal Servis İşletmeciliği
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Maraton İnşaat ve Servis İşletmeciliği; Eskişehir’de nitelikli konut ve taahhüt uygulamaları ile işletmelere özel planlı personel ulaşım ve filo yönetimi çözümlerini tek çatı altında sunar.
+        </p>
+
+        <!-- Hızlı Görünüm Seçici -->
+        <div class="mt-8 flex flex-wrap items-center gap-2.5">
+          <button onclick="filterView('all')" id="btn-all" class="view-btn px-4 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white shadow-xs transition">
+            Tüm Hizmetler
+          </button>
+          <button onclick="filterView('insaat')" id="btn-insaat" class="view-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            Sadece İnşaat & Yapı
+          </button>
+          <button onclick="filterView('servis')" id="btn-servis" class="view-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition">
+            Sadece Servis İşletmeciliği
+          </button>
+        </div>
+      </div>
+
+      <!-- Çift İş Kolu Vitrin Kartları -->
+      <div class="mt-12 grid lg:grid-cols-2 gap-8">
+        
+        <!-- 1. KART: İNŞAAT & YAPI -->
+        <div id="hero-card-insaat" class="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <div class="relative h-64 overflow-hidden bg-slate-100">
+            <img 
+              src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80" 
+              alt="Modern Konut ve İnşaat Projeleri" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-xs text-brand-amber text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs">
+              01 • İNŞAAT & TAAHHÜT
+            </div>
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold text-brand-navy">İnşaat ve Konut Uygulamaları</h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Güncel deprem yönetmeliğine uygun, fonksiyonel yaşam alanları, kat karşılığı konut üretimi ve kaba/ince yapı taahhüt hizmetleri.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>
+                  Konut Projeleri ve Kat Karşılığı İnşaat
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>
+                  Anahtar Teslim Tadilat ve Yenileme
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-amber"></span>
+                  Şantiye ve Müteahhitlik Hizmetleri
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <a href="#insaat" class="text-sm font-bold text-brand-navy hover:text-brand-amber transition flex items-center gap-1.5">
+                Hizmet Detaylarını İncele
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+              <button onclick="selectServiceAndScroll('İnşaat & Konut Projeleri')" class="text-xs font-semibold text-slate-500 hover:text-brand-navy">
+                Teklif İste →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. KART: SERVİS İŞLETMECİLİĞİ -->
+        <div id="hero-card-servis" class="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <div class="relative h-64 overflow-hidden bg-slate-100">
+            <img 
+              src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=1200&q=80" 
+              alt="Kurumsal Personel Servis İşletmeciliği" 
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute top-4 left-4 bg-white/95 backdrop-blur-xs text-brand-blue text-xs font-bold px-3.5 py-1.5 rounded-full shadow-xs">
+              02 • SERVİS İŞLETMECİLİĞİ
+            </div>
+          </div>
+          <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h2 class="text-2xl font-bold text-brand-navy">Personel Taşımacılığı ve Filo Yönetimi</h2>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Fabrika, işletme ve kurumların vardiya düzenine tam uyumlu, dakik, bakımlı araç filosuyla planlanan kurumsal ulaşım çözümleri.
+              </p>
+              <ul class="mt-5 space-y-2 text-sm text-slate-700 font-medium">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                  Kurumsal Personel ve Vardiya Servisleri
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                  Uzun Dönem Filo ve Ticari Araç Kiralama
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-brand-blue"></span>
+                  Özel Kurumsal Transfer Organizasyonları
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <a href="#servis" class="text-sm font-bold text-brand-navy hover:text-brand-blue transition flex items-center gap-1.5">
+                Servis Çözümlerini İncele
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+              <button onclick="selectServiceAndScroll('Personel Servis İşletmeciliği')" class="text-xs font-semibold text-slate-500 hover:text-brand-navy">
+                Teklif İste →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KURUMSAL / HAKKIMIZDA BÖLÜMÜ -->
+  <section id="hakkimizda" class="py-20 bg-brand-soft border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6">
+        <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">Kurumsal Yaklaşımımız</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-brand-navy tracking-tight">
+          Disiplinli Planlama, Güvenilir Uygulama
+        </h2>
+        <p class="mt-4 text-slate-600 leading-relaxed">
+          Maraton İnşaat ve Servis İşletmeciliği olarak faaliyet gösterdiğimiz her iki alanda da temel önceliğimiz; verilen taahhütlere zamanında uymak, şeffaf iletişim kurmak ve sürdürülebilir hizmet kalitesi sağlamaktır.
+        </p>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+          İnşaat projelerinde sağlam mühendislik ve malzeme kalitesini esas alırken; servis işletmeciliğinde kurumların operasyonel akışını aksatmayan dakik güzergâh planlamasıyla çalışıyoruz.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-brand-amber flex items-center justify-center font-bold mb-4">
+            01
+          </div>
+          <h3 class="font-bold text-brand-navy text-base">Yönetmeliğe Tam Uyum</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Yapı denetim süreçleri ve güncel teknik standartlara eksiksiz uygun proje yönetimi.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-brand-blue flex items-center justify-center font-bold mb-4">
+            02
+          </div>
+          <h3 class="font-bold text-brand-navy text-base">Dakik Operasyon</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Vardiya saatlerine ve iş programlarına birebir uyumlu, kesintisiz ulaşım planlaması.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center font-bold mb-4">
+            03
+          </div>
+          <h3 class="font-bold text-brand-navy text-base">Bakımlı Araç & Ekipman</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Periyodik bakımları düzenli yapılan araç filosu ve deneyimli saha ekipleri.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold mb-4">
+            04
+          </div>
+          <h3 class="font-bold text-brand-navy text-base">Şeffaf Sözleşme Süreci</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Hem inşaat hem de kurumsal servis hizmetlerinde net kapsam ve açık maliyetlendirme.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 1: İNŞAAT & YAPI DETAYLARI -->
+  <section id="insaat" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-brand-amber">İş Kolu 01</span>
+          <h2 class="mt-1.5 text-3xl font-extrabold text-brand-navy tracking-tight">İnşaat ve Müteahhitlik Hizmetleri</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Eskişehir genelinde konut projeleri, arsa değerlendirme ve taahhüt uygulamaları için teknik çözümler sunuyoruz.
+        </p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-7">
+        <!-- Hizmet 1 -->
+        <div class="bg-brand-light rounded-2xl p-7 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-amber bg-amber-100/70 px-3 py-1 rounded-lg">Konut Yapımı</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Kat Karşılığı & Özel Konut Projeleri</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Arsa sahipleriyle karşılıklı güvene dayalı sözleşme modelleriyle, modern mimariye ve ısı/ses yalıtım standartlarına sahip konutlar inşa ediyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Kat Karşılığı / Konut İnşaatı')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition">
+            Detaylı Bilgi Al
+          </button>
+        </div>
+
+        <!-- Hizmet 2 -->
+        <div class="bg-brand-light rounded-2xl p-7 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-amber bg-amber-100/70 px-3 py-1 rounded-lg">Taahhüt</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Kaba ve İnce Yapı Uygulamaları</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Temelden çatıya kaba inşaat işleri, dış cephe mantolama, iç mekân ince işçilik ve anahtar teslim uygulama süreçlerini tek elden yönetiyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Kaba ve İnce Yapı Taahhüt')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition">
+            Detaylı Bilgi Al
+          </button>
+        </div>
+
+        <!-- Hizmet 3 -->
+        <div class="bg-brand-light rounded-2xl p-7 border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-amber bg-amber-100/70 px-3 py-1 rounded-lg">Yenileme</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Tadilat ve Yapı Güçlendirme</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Mevcut konut, mağaza ve iş yerlerinin iç mimari yenileme, tesisat modernizasyonu ve anahtar teslim tadilat uygulamalarını gerçekleştiriyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Tadilat ve Yenileme')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition">
+            Detaylı Bilgi Al
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: SERVİS İŞLETMECİLİĞİ DETAYLARI -->
+  <section id="servis" class="py-20 bg-brand-light border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-slate-200">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">İş Kolu 02</span>
+          <h2 class="mt-1.5 text-3xl font-extrabold text-brand-navy tracking-tight">Kurumsal Servis İşletmeciliği</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Eskişehir Organize Sanayi Bölgesi ve şehir içi güzergâhlarda işletmelere özel planlı personel ulaşımı sağlıyoruz.
+        </p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-7">
+        <!-- Servis 1 -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-lg">Personel Ulaşımı</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Fabrika & Kurumsal Personel Servisi</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Çalışanlarınızın ikamet adreslerine göre optimize edilmiş güzergâh planlaması ile sabah, akşam ve gece vardiyalarına zamanında ulaşım sağlıyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Personel Servis Taşımacılığı')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-brand-light border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-blue hover:text-white hover:border-brand-blue transition">
+            Güzergâh & Teklif İste
+          </button>
+        </div>
+
+        <!-- Servis 2 -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-lg">Filo Çözümleri</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Kurumsal Filo & Araç Kiralama</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Şirketinizin operasyonel ihtiyaçlarına uygun minibüs, midibüs ve binek araç segmentlerinde şoförlü veya uzun dönem kiralama çözümleri sunuyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Kurumsal Filo Kiralama')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-brand-light border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-blue hover:text-white hover:border-brand-blue transition">
+            Filo Teklifi Al
+          </button>
+        </div>
+
+        <!-- Servis 3 -->
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold text-brand-blue bg-blue-50 px-3 py-1 rounded-lg">Özel Ulaşım</span>
+            <h3 class="mt-4 text-xl font-bold text-brand-navy">Toplantı & Kurumsal Transfer</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Şirket misafirleriniz, bayi toplantıları ve kurumsal etkinlikleriniz için planlı şehir içi ve şehirler arası özel transfer desteği sağlıyoruz.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Kurumsal Özel Transfer')" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-brand-light border border-slate-200 text-xs font-bold text-brand-navy hover:bg-brand-blue hover:text-white hover:border-brand-blue transition">
+            Bilgi & Fiyat Al
+          </button>
+        </div>
+      </div>
+
+      <!-- Operasyonel Standartlar Şeridi -->
+      <div class="mt-10 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 grid sm:grid-cols-3 gap-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Araç Segmentleri</p>
+          <p class="mt-1 font-bold text-brand-navy">16+1, 27+1 ve 45+1 Kapasiteli Araçlar</p>
+          <p class="mt-1 text-xs text-slate-600">Personel sayınıza uygun kapasite planlaması.</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Sürücü Kadrosu</p>
+          <p class="mt-1 font-bold text-brand-navy">SRC ve Psikoteknik Belgeli Sürücüler</p>
+          <p class="mt-1 text-xs text-slate-600">Tüm yasal yeterlilik ve güzergâh tecrübesine sahip ekip.</p>
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Operasyon Takibi</p>
+          <p class="mt-1 font-bold text-brand-navy">Kesintisiz Vardiya Koordinasyonu</p>
+          <p class="mt-1 text-xs text-slate-600">Giriş-çıkış saatlerine tam uyumlu saha yönetimi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İLETİŞİM VE TEKLİF FORMU -->
+  <section id="iletisim" class="py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12">
+      
+      <!-- Sol İletişim Bilgileri -->
+      <div class="lg:col-span-5">
+        <span class="text-xs font-bold tracking-wider uppercase text-brand-blue">İletişim</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-brand-navy tracking-tight">Bizimle İletişime Geçin</h2>
+        <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+          İnşaat projeleri, arsa değerlendirme veya personel servis işletmeciliği talepleriniz için formu doldurabilir ya da doğrudan telefonla ulaşabilirsiniz.
+        </p>
+
+        <div class="mt-8 space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand-navy flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase">Telefon</p>
+              <a href="tel:+902220000000" data-config="phoneLink" class="text-base font-bold text-brand-navy hover:text-brand-blue">
+                <span data-config="phone">+90 (222) 000 00 00</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand-navy flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase">E-Posta</p>
+              <p class="text-base font-bold text-brand-navy" data-config="email">info@maratoninsaatservis.com.tr</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand-navy flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase">Merkez Ofis</p>
+              <p class="text-sm font-semibold text-slate-700" data-config="address">Tepebaşı / Odunpazarı, Eskişehir</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Form -->
+      <div class="lg:col-span-7">
+        <form id="contactForm" class="bg-brand-light p-7 sm:p-9 rounded-3xl border border-slate-200/90 space-y-5">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Adınız Soyadınız / Firma Adı *</label>
+              <input type="text" required placeholder="Örn: Ahmet Yılmaz / ABC Makina" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Telefon Numaranız *</label>
+              <input type="tel" required placeholder="05XX XXX XX XX" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-navy" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">İlgilendiğiniz Hizmet Alanı *</label>
+            <select id="serviceSelect" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-800 focus:outline-none focus:border-brand-navy">
+              <option value="İnşaat & Konut Projeleri">İnşaat & Konut Projeleri</option>
+              <option value="Kat Karşılığı / Konut İnşaatı">Kat Karşılığı / Arsa Değerlendirme</option>
+              <option value="Kaba ve İnce Yapı Taahhüt">Kaba ve İnce Yapı Taahhüt</option>
+              <option value="Tadilat ve Yenileme">Tadilat ve Yenileme</option>
+              <option value="Personel Servis Taşımacılığı">Personel Servis İşletmeciliği</option>
+              <option value="Kurumsal Filo Kiralama">Kurumsal Filo & Araç Kiralama</option>
+              <option value="Kurumsal Özel Transfer">Kurumsal Özel Transfer</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Talebiniz / Proje veya Güzergâh Detayı</label>
+            <textarea rows="4" placeholder="Personel sayısı, vardiya düzeni veya inşaat/tadilat talebiniz hakkında kısa bilgi yazabilirsiniz..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-brand-navy"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-navy hover:bg-slate-800 text-white font-bold text-sm transition shadow-xs">
+            Talebi Gönder
+          </button>
+
+          <div id="formSuccess" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium">
+            Talebiniz alındı. Ekibimiz en kısa sürede sizinle iletişime geçecektir.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALT BİLGİ (FOOTER) -->
+  <footer class="bg-brand-soft border-t border-slate-200 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="font-semibold text-brand-navy">
+        © 2026 <span data-config="brandName">MARATON</span> İnşaat ve Servis İşletmeciliği. Tüm hakları saklıdır.
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#hakkimizda" class="hover:text-brand-navy">Kurumsal</a>
+        <a href="#insaat" class="hover:text-brand-navy">İnşaat</a>
+        <a href="#servis" class="hover:text-brand-navy">Servis İşletmeciliği</a>
+        <a href="#iletisim" class="hover:text-brand-navy">İletişim</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       KOLAY DÜZENLEME AYARLARI (BURADAN BİLGİLERİ DEĞİŞTİRİN)
+       ========================================================= -->
+  <script>
+    const SITE_AYARLARI = {
+      brandName: "MARATON",
+      city: "Eskişehir Merkez & Organize Sanayi Bölgesi",
+      phone: "+90 (222) 000 00 00",
+      phoneRaw: "+902220000000",
+      email: "info@maratoninsaatservis.com.tr",
+      address: "Tepebaşı / Odunpazarı, Eskişehir"
+    };
+
+    // Ayarları sayfaya otomatik uygula
+    document.querySelectorAll('[data-config]').forEach(el => {
+      const key = el.getAttribute('data-config');
+      if (key === 'phoneLink') {
+        el.setAttribute('href', 'tel:' + SITE_AYARLARI.phoneRaw);
+      } else if (SITE_AYARLARI[key]) {
+        el.textContent = SITE_AYARLARI[key];
+      }
+    });
+
+    // Mobil Menü Aç/Kapat
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Üst Bölüm Sektör Odak Filtresi
+    function filterView(type) {
+      const cardInsaat = document.getElementById('hero-card-insaat');
+      const cardServis = document.getElementById('hero-card-servis');
+      const buttons = document.querySelectorAll('.view-btn');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-brand-navy', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById('btn-' + type);
+      activeBtn.classList.remove('bg-white', 'text-slate-700');
+      activeBtn.classList.add('bg-brand-navy', 'text-white');
+
+      if (type === 'all') {
+        cardInsaat.classList.remove('hidden', 'lg:col-span-2');
+        cardServis.classList.remove('hidden', 'lg:col-span-2');
+      } else if (type === 'insaat') {
+        cardInsaat.classList.remove('hidden');
+        cardInsaat.classList.add('lg:col-span-2');
+        cardServis.classList.add('hidden');
+      } else if (type === 'servis') {
+        cardServis.classList.remove('hidden');
+        cardServis.classList.add('lg:col-span-2');
+        cardInsaat.classList.add('hidden');
+      }
+    }
+
+    // Karttan Teklif Formuna Otomatik Seçimle Git
+    function selectServiceAndScroll(serviceName) {
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceName;
+      document.getElementById('iletisim').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Form Gönderim Simülasyonu
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('formSuccess').classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
